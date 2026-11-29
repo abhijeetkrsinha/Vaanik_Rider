@@ -12,7 +12,7 @@ final class VaanikRiderTests: XCTestCase {
         func testInitialCountIsZero() {
             let counter = DeliveryCounter()
 
-            XCTAssertEqual(counter.completedDeliveries, 1)
+            XCTAssertEqual(counter.completedDeliveries, 0)
         }
 
         func testCompletingDeliveryIncrementsCount() {
