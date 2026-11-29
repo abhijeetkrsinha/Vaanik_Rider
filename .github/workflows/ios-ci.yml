@@ -24,5 +24,5 @@ jobs:
           xcodebuild test \
             -project VaanikRider/VaanikRider.xcodeproj \
             -scheme VaanikRider \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO
