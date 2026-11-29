@@ -19,6 +19,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+
+      - name: List available simulators
+        run: |
+          xcrun simctl list devices available
+          xcodebuild -showdestinations \
+            -project VaanikRider/VaanikRider.xcodeproj \
+            -scheme VaanikRider
+
       - name: Build and Run Unit Tests
         run: |
           xcodebuild test \
