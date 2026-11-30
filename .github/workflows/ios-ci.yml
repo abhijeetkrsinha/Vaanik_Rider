@@ -39,7 +39,7 @@ jobs:
 
       - name: Verify secret is available
         env:
-          DEMO_SECRET: ${{ secrets.DEMOSECRET }}
+          DEMOSECRET: ${{ secrets.DEMOSECRET }}
         run: |
           if [ -n "$DEMOSECRET" ]; then
             echo "Secret is available"
