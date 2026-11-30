@@ -18,12 +18,17 @@ jobs:
   build-and-test:
     name: Build and Test iOS
     runs-on: macos-latest
-
+    environment: Development
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-
+      - name: Display environment configuration
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          echo "Environment: $BUILD_ENVIRONMENT"
+          echo "API Base URL: $API_BASE_URL"
       - name: List available simulators
         run: |
           xcrun simctl list devices available
