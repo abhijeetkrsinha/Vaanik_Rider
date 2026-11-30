@@ -29,6 +29,13 @@ jobs:
             -project VaanikRider/VaanikRider.xcodeproj \
             -scheme VaanikRider
 
+
+      - name: Display build configuration
+        run: |
+          echo "App: $APP_NAME"
+          echo "Environment: $BUILD_ENVIRONMENT"
+
+
       - name: Build and Run Unit Tests
         run: |
           xcodebuild test \
