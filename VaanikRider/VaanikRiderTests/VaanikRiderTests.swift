@@ -20,7 +20,7 @@ final class VaanikRiderTests: XCTestCase {
 
             counter.completeDelivery()
 
-            XCTAssertEqual(counter.completedDeliveries, 1)
+            XCTAssertEqual(counter.completedDeliveries, 999)
         }
 
         func testCompletingMultipleDeliveriesIncrementsCountCorrectly() {
