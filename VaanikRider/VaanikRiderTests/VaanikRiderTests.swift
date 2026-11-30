@@ -6,9 +6,45 @@
 //
 
 import XCTest
-
+@testable import VaanikRider
 final class VaanikRiderTests: XCTestCase {
 
+        func testInitialCountIsZero() {
+            let counter = DeliveryCounter()
+
+            XCTAssertEqual(counter.completedDeliveries, 0)
+        }
+
+        func testCompletingDeliveryIncrementsCount() {
+            var counter = DeliveryCounter()
+
+            counter.completeDelivery()
+
+            XCTAssertEqual(counter.completedDeliveries, 999)
+        }
+
+        func testCompletingMultipleDeliveriesIncrementsCountCorrectly() {
+            var counter = DeliveryCounter()
+
+            counter.completeDelivery()
+            counter.completeDelivery()
+            counter.completeDelivery()
+
+            XCTAssertEqual(counter.completedDeliveries, 3)
+        }
+
+        func testResetSetsCountToZero() {
+            var counter = DeliveryCounter()
+
+            counter.completeDelivery()
+            counter.completeDelivery()
+
+            counter.reset()
+
+            XCTAssertEqual(counter.completedDeliveries, 0)
+        }
+
+    
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
     }
