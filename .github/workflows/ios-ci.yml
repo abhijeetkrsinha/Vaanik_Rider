@@ -1,5 +1,7 @@
 name: iOS CI
-
+env:
+  APP_NAME: VaanikRider
+  BUILD_ENVIRONMENT: Development
 on:
   push:
     branches:
