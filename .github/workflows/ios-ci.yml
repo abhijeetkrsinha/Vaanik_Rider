@@ -15,6 +15,19 @@ on:
   workflow_dispatch:
 
 jobs:
+  staging-config:
+    name: Staging Configuration Check
+    runs-on: ubuntu-latest
+    environment: Staging
+
+    steps:
+      - name: Display staging configuration
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          echo "Environment: Staging"
+          echo "API Base URL: $API_BASE_URL"
+
   build-and-test:
     name: Build and Test iOS
     runs-on: macos-latest
