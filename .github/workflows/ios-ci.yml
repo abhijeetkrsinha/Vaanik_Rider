@@ -36,12 +36,12 @@ jobs:
         run: |
           echo "App: $APP_NAME"
           echo "Environment: $BUILD_ENVIRONMENT"
-          
+
       - name: Verify secret is available
         env:
-          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+          DEMO_SECRET: ${{ secrets.DEMOSECRET }}
         run: |
-          if [ -n "$DEMO_SECRET" ]; then
+          if [ -n "$DEMOSECRET" ]; then
             echo "Secret is available"
           else
             echo "Secret is missing"
